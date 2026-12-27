@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>{{ page_title }}</title>
+<meta name="description" content="Portfolio of Your Name — {{ description }}">
+
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='10' fill='%23121729'/%3E%3Ctext x='50%25' y='55%25' text-anchor='middle' dominant-baseline='middle' font-family='Space Grotesk, sans-serif' font-weight='700' font-size='17' fill='%2335e7b3'%3EYN%3C/text%3E%3C/svg%3E">
+
+<meta property="og:type" content="website">
+<meta property="og:title" content="{{ page_title }}">
+<meta property="og:description" content="{{ description }}">
+<meta property="og:image" content="static/assets/profile.svg">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="{{ page_title }}">
+<meta name="twitter:description" content="{{ description }}">
+<meta name="twitter:image" content="static/assets/profile.svg">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+
+<link rel="stylesheet" href="static/css/style.css">
+</head>
+<body>
+
+<!-- Ambient background canvas: embedding vector network -->
+<canvas id="node-field"></canvas>
+<div class="grain"></div>
+<div class="scroll-progress" id="scrollProgress"></div>
+<div class="cursor-glow" id="cursorGlow" aria-hidden="true"></div>
+
+<!-- ===================== NAV ===================== -->
+<header class="nav" id="nav">
+  <div class="nav-inner">
+    <a href="#top" class="nav-logo">
+      <span class="logo-mark" data-f="initials">YN</span>
+    </a>
+    <nav class="nav-links" id="navLinks">
+      <a href="#about">Profile</a>
+      <a href="#stack">Stack</a>
+      <a href="#experience">Experience</a>
+      <a href="#projects">Projects</a>
+      <a href="#certifications">Certifications</a>
+      <a href="#contact">Contact</a>
+    </nav>
+    <button class="nav-toggle" id="navToggle" aria-label="Toggle menu">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</header>
+
+<main id="top">
+
+  <!-- ===================== HERO ===================== -->
+  <section class="hero" id="hero">
+    <div class="hero-inner">
+      <div class="hero-copy">
+        <h1 class="hero-title">
+          <span class="reveal" data-f="firstName">Your</span>
+          <span class="reveal accent" data-f="lastName">Name</span>
+        </h1>
+        <p class="hero-role reveal">
+          <span class="role-cycle" id="roleCycle">Your Role</span>
+        </p>
+        <p class="hero-desc reveal" data-f="intro">Write a one or two line introduction about yourself here.</p>
+        <div class="hero-actions reveal">
+          <a href="#projects" class="btn btn-primary">
+            <span>View Projects</span>
+            <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M3 8H13M13 8L9 4M13 8L9 12" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </a>
+        </div>
+
+        <div class="hero-tags reveal" aria-label="Quick section links">
+          <a href="#experience" class="hero-tag">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none"><path d="M8 7V5a2 2 0 012-2h4a2 2 0 012 2v2" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><rect x="3" y="7" width="18" height="13" rx="2" stroke="currentColor" stroke-width="1.5"/><path d="M3 12h18M10 12v2h4v-2" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            <span>Experience</span>
+          </a>
+          <a href="#projects" class="hero-tag">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none"><path d="M3 7a2 2 0 012-2h4l2 2h8a2 2 0 012 2v8a2 2 0 01-2 2H5a2 2 0 01-2-2V7z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg>
+            <span>Projects</span>
+          </a>
+          <a href="#certifications" class="hero-tag">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="8" r="5" stroke="currentColor" stroke-width="1.5"/><path d="M8.5 12.5L7 21l5-2.5 5 2.5-1.5-8.5" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg>
+            <span>Certifications</span>
+          </a>
+          <a href="#contact" class="hero-tag">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none"><path d="M3 5h18v14H3V5z" stroke="currentColor" stroke-width="1.5"/><path d="M3 6l9 7 9-7" stroke="currentColor" stroke-width="1.5"/></svg>
+            <span>Contact</span>
+          </a>
+        </div>
+      </div>
+
+      <div class="hero-visual reveal">
+        <div class="portrait-frame">
+          <div class="portrait-ring"></div>
+          <img src="static/assets/profile.svg" alt="Profile photo" class="portrait-img" id="photo">
+          <div class="portrait-tag">
+            <span class="tag-dot"></span>
+            <span data-f="email">your.email@example.com</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="scroll-cue" aria-hidden="true"><span></span></div>
+  </section>
+
+  <!-- ===================== ABOUT ===================== -->
+  <section class="section" id="about">
+    <div class="section-inner">
+      <p class="eyebrow">Profile</p>
+      <h2 class="section-title">Summary</h2>
+      <div class="about-grid">
+        <p class="about-text" data-f="summary">Write your summary here: your background, main skills, what you have built and the role you are looking for.</p>
+        <div class="about-stats" id="stats"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== SKILLS / STACK ===================== -->
+  <section class="section section-alt" id="stack">
+    <div class="section-inner">
+      <p class="eyebrow">Stack</p>
+      <h2 class="section-title">Technical Stack</h2>
+      <div class="stack-grid" id="stackGrid"><!-- populated by JS --></div>
+    </div>
+  </section>
+
+  <!-- ===================== EXPERIENCE ===================== -->
+  <section class="section" id="experience">
+    <div class="section-inner">
+      <p class="eyebrow">Experience</p>
+      <h2 class="section-title">Work Experience</h2>
+      <div class="timeline" id="timeline"><!-- populated by JS --></div>
+    </div>
+  </section>
+
+  <!-- ===================== PROJECTS ===================== -->
+  <section class="section section-alt" id="projects">
+    <div class="section-inner">
+      <p class="eyebrow">Projects</p>
+      <h2 class="section-title">Projects</h2>
+      <div class="project-grid" id="projectGrid"><!-- populated by JS --></div>
+    </div>
+  </section>
+
+  <!-- ===================== CERTIFICATIONS ===================== -->
+  <section class="section" id="certifications">
+    <div class="section-inner">
+      <p class="eyebrow">Certifications</p>
+      <h2 class="section-title">Certifications &amp; Achievements</h2>
+      <div class="cert-list" id="certList"><!-- populated by JS --></div>
+    </div>
+  </section>
+
+  <!-- ===================== CONTACT ===================== -->
+  <section class="section contact" id="contact">
+    <div class="section-inner">
+      <p class="eyebrow">Contact</p>
+      <h2 class="section-title">Let's build something.</h2>
+      <p class="contact-desc" data-f="contactText">Say what opportunities you are open to and how to reach you.</p>
+      <div class="contact-grid">
+        <a class="contact-card" href="#" data-link="email">
+          <span class="contact-icon">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M3 5h18v14H3V5z" stroke="currentColor" stroke-width="1.4"/><path d="M3 6l9 7 9-7" stroke="currentColor" stroke-width="1.4"/></svg>
+          </span>
+          <span class="contact-label">Email</span>
+          <span class="contact-value" data-f="email">your.email@example.com</span>
+        </a>
+        <a class="contact-card" href="#" data-link="linkedin" target="_blank" rel="noopener">
+          <span class="contact-icon">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M4 4h16v16H4V4z" stroke="currentColor" stroke-width="1.4"/><path d="M8 10.5v6M8 7.9v.1M12 16.5v-3.7c0-1.4 1-2.3 2.2-2.3 1.2 0 1.8.9 1.8 2.3v3.7" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg>
+          </span>
+          <span class="contact-label">LinkedIn</span>
+          <span class="contact-value" data-f="linkedin">your-linkedin-id</span>
+        </a>
+        <a class="contact-card" href="#" data-link="github" target="_blank" rel="noopener">
+          <span class="contact-icon">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M12 2a10 10 0 00-3.16 19.49c.5.09.68-.22.68-.48v-1.7c-2.78.6-3.37-1.34-3.37-1.34-.46-1.16-1.11-1.47-1.11-1.47-.9-.62.07-.6.07-.6 1 .07 1.53 1.03 1.53 1.03.9 1.52 2.34 1.08 2.91.83.09-.65.35-1.08.63-1.33-2.22-.25-4.56-1.11-4.56-4.94 0-1.09.39-1.98 1.03-2.68-.1-.25-.45-1.27.1-2.65 0 0 .84-.27 2.75 1.02a9.4 9.4 0 015 0c1.9-1.29 2.74-1.02 2.74-1.02.56 1.38.21 2.4.1 2.65.65.7 1.03 1.59 1.03 2.68 0 3.84-2.34 4.68-4.57 4.93.36.31.68.92.68 1.85v2.75c0 .26.18.58.69.48A10 10 0 0012 2z" fill="currentColor"/></svg>
+          </span>
+          <span class="contact-label">GitHub</span>
+          <span class="contact-value" data-f="github">your-github-username</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="footer">
+  <div class="footer-inner">
+    <span>© <span id="year"></span> <span data-f="fullName">Your Name</span> — <span data-f="tagline">your footer line</span></span>
+    <div class="footer-links">
+      <a href="#" data-link="linkedin" target="_blank" rel="noopener">LinkedIn</a>
+      <a href="#" data-link="github" target="_blank" rel="noopener">GitHub</a>
+      <a href="#" data-link="email">Email</a>
+    </div>
+  </div>
+</footer>
+
+<script>
+const PROFILE = {{ PROFILE|tojson }}, roles = {{ roles|tojson }}, STATS = {{ STATS|tojson }},
+  STACK = {{ STACK|tojson }}, EXPERIENCE = {{ EXPERIENCE|tojson }},
+  PROJECTS = {{ PROJECTS|tojson }}, CERTS = {{ CERTS|tojson }};
+</script>
+<script src="static/js/script.js"></script>
+</body>
+</html>
